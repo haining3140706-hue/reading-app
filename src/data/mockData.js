@@ -3,9 +3,8 @@
  *
  * Each book contains:
  *  - id / title / subtitle / description / cover gradient
- *  - chapters: 3-4 chapter catalog entries
- *  - video: mock public test video URL
- *  - quiz: 5 single-choice questions with answer + explanation
+ *  - chapters: 3-4 chapters, each with its own video url + intro + poster
+ *  - quiz: 5 single-choice questions with answer + explanation (shared per book)
  *  - baseProgress: fake seed progress used before any localStorage record exists
  */
 
@@ -13,6 +12,11 @@ const VIDEO_URLS = [
   'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   'https://www.w3schools.com/html/mov_bbb.mp4',
 ]
+
+// Deterministically assign a video url per chapter (cycles through the test urls).
+function videoFor(index) {
+  return VIDEO_URLS[index % VIDEO_URLS.length]
+}
 
 export const books = [
   {
@@ -23,16 +27,11 @@ export const books = [
       '从青藏高原到东海之滨，本书带孩子认识中国的地形地貌、大江大河与气候风貌，理解"一方水土养一方人"的地理底色。',
     cover: { from: '#2b6cb0', to: '#63b3ed', emoji: '🏔️' },
     chapters: [
-      { id: 'geo-c1', title: '第1章 三级阶梯：中国的地势', duration: '8 分钟' },
-      { id: 'geo-c2', title: '第2章 长江与黄河：母亲河的故事', duration: '10 分钟' },
-      { id: 'geo-c3', title: '第3章 五湖四海：疆域与海岸线', duration: '7 分钟' },
-      { id: 'geo-c4', title: '第4章 南北方差异：气候与物产', duration: '9 分钟' },
+      { id: 'geo-c1', title: '第1章 三级阶梯：中国的地势', duration: '8 分钟', videoUrl: videoFor(0), intro: '从青藏高原到东部平原，带你看懂中国西高东低的三级阶梯地势，理解大江大河为何自西向东奔流。' },
+      { id: 'geo-c2', title: '第2章 长江与黄河：母亲河的故事', duration: '10 分钟', videoUrl: videoFor(1), intro: '从源头到入海口，讲述长江与黄河如何哺育中华文明，成为中华民族的母亲河。' },
+      { id: 'geo-c3', title: '第3章 五湖四海：疆域与海岸线', duration: '7 分钟', videoUrl: videoFor(0), intro: '认识我国辽阔的疆域、绵长的海岸线与众多岛屿，了解“五湖四海”背后的地理含义。' },
+      { id: 'geo-c4', title: '第4章 南北方差异：气候与物产', duration: '9 分钟', videoUrl: videoFor(1), intro: '秦岭淮河一线划分南北，带你看气候、物产与生活方式的差异，理解“一方水土养一方人”。' },
     ],
-    video: {
-      url: VIDEO_URLS[0],
-      title: '地理篇 · 配套讲解视频',
-      durationHint: '约 12 分钟',
-    },
     baseProgress: 65,
     quiz: [
       {
@@ -85,16 +84,11 @@ export const books = [
       '从夏商周到元明清，本书以时间轴串联中国历史上的重要朝代与事件，帮助孩子建立清晰的历史脉络感。',
     cover: { from: '#9c4221', to: '#ed8936', emoji: '📜' },
     chapters: [
-      { id: 'his-c1', title: '第1章 夏商周：文明的起源', duration: '9 分钟' },
-      { id: 'his-c2', title: '第2章 秦汉：大一统的开端', duration: '11 分钟' },
-      { id: 'his-c3', title: '第3章 唐宋：盛世气象', duration: '10 分钟' },
-      { id: 'his-c4', title: '第4章 明清：帝国黄昏', duration: '8 分钟' },
+      { id: 'his-c1', title: '第1章 夏商周：文明的起源', duration: '9 分钟', videoUrl: videoFor(0), intro: '从传说到信史，探寻夏商周三代如何奠定中华文明的基础，见证早期国家的形成。' },
+      { id: 'his-c2', title: '第2章 秦汉：大一统的开端', duration: '11 分钟', videoUrl: videoFor(1), intro: '秦始皇统一六国，汉承秦制开疆拓土，看中国如何走向大一统的中央集权时代。' },
+      { id: 'his-c3', title: '第3章 唐宋：盛世气象', duration: '10 分钟', videoUrl: videoFor(0), intro: '贞观之治、开元盛世、宋词风流，感受唐宋时期开放包容、文化繁荣的盛世气象。' },
+      { id: 'his-c4', title: '第4章 明清：帝国黄昏', duration: '8 分钟', videoUrl: videoFor(1), intro: '从郑和下西洋到闭关锁国，看明清两朝由盛转衰，理解近代中国面临的挑战。' },
     ],
-    video: {
-      url: VIDEO_URLS[1],
-      title: '历史篇 · 配套讲解视频',
-      durationHint: '约 15 分钟',
-    },
     baseProgress: 40,
     quiz: [
       {
@@ -142,15 +136,10 @@ export const books = [
       '本书带领孩子走进汉字、诗词、书法、戏曲与传统礼仪的世界，感受中华文化的深厚与优雅。',
     cover: { from: '#6b46c1', to: '#b794f4', emoji: '🖌️' },
     chapters: [
-      { id: 'cul-c1', title: '第1章 汉字之美：从甲骨文到楷书', duration: '8 分钟' },
-      { id: 'cul-c2', title: '第2章 唐诗宋词：文学的巅峰', duration: '12 分钟' },
-      { id: 'cul-c3', title: '第3章 琴棋书画：文人四艺', duration: '9 分钟' },
+      { id: 'cul-c1', title: '第1章 汉字之美：从甲骨文到楷书', duration: '8 分钟', videoUrl: videoFor(0), intro: '从甲骨文的刻痕到楷书的端庄，看汉字三千年如何演变，感受方块字的独特之美。' },
+      { id: 'cul-c2', title: '第2章 唐诗宋词：文学的巅峰', duration: '12 分钟', videoUrl: videoFor(1), intro: '李白的豪放、苏轼的旷达，走进唐诗宋词的黄金时代，品味中国文学的巅峰之作。' },
+      { id: 'cul-c3', title: '第3章 琴棋书画：文人四艺', duration: '9 分钟', videoUrl: videoFor(0), intro: '古琴、围棋、书法、国画，看古代文人如何以四艺修身养性，体会雅致的精神世界。' },
     ],
-    video: {
-      url: VIDEO_URLS[0],
-      title: '文化篇 · 配套讲解视频',
-      durationHint: '约 13 分钟',
-    },
     baseProgress: 80,
     quiz: [
       {
@@ -198,16 +187,11 @@ export const books = [
       '从指南针、火药到高铁、航天，本书讲述中国古今科技成就，激发孩子的科学好奇心与民族自豪感。',
     cover: { from: '#2c7a7b', to: '#4fd1c5', emoji: '🚀' },
     chapters: [
-      { id: 'tec-c1', title: '第1章 四大发明：改变世界的智慧', duration: '10 分钟' },
-      { id: 'tec-c2', title: '第2章 现代桥梁与高铁奇迹', duration: '9 分钟' },
-      { id: 'tec-c3', title: '第3章 探月工程与空间站', duration: '11 分钟' },
-      { id: 'tec-c4', title: '第4章 人工智能在身边', duration: '8 分钟' },
+      { id: 'tec-c1', title: '第1章 四大发明：改变世界的智慧', duration: '10 分钟', videoUrl: videoFor(0), intro: '造纸术、指南针、火药、印刷术，看中国古代四大发明如何深刻改变人类文明的进程。' },
+      { id: 'tec-c2', title: '第2章 现代桥梁与高铁奇迹', duration: '9 分钟', videoUrl: videoFor(1), intro: '从港珠澳大桥到复兴号，感受中国基建的速度与力量，看现代工程如何创造奇迹。' },
+      { id: 'tec-c3', title: '第3章 探月工程与空间站', duration: '11 分钟', videoUrl: videoFor(0), intro: '嫦娥奔月、天宫筑梦，跟随中国航天的脚步，看中国人如何把千年飞天梦变成现实。' },
+      { id: 'tec-c4', title: '第4章 人工智能在身边', duration: '8 分钟', videoUrl: videoFor(1), intro: '语音助手、人脸识别、智能推荐，看人工智能如何悄悄走进我们的日常生活。' },
     ],
-    video: {
-      url: VIDEO_URLS[1],
-      title: '科技篇 · 配套讲解视频',
-      durationHint: '约 14 分钟',
-    },
     baseProgress: 20,
     quiz: [
       {
@@ -255,15 +239,10 @@ export const books = [
       '孔子、司马迁、李白、钱学森……本书选取对中国影响深远的历史人物，用故事讲述他们的选择与担当。',
     cover: { from: '#b13a2b', to: '#f6ad55', emoji: '🎖️' },
     chapters: [
-      { id: 'fig-c1', title: '第1章 先哲：孔子与老子', duration: '9 分钟' },
-      { id: 'fig-c2', title: '第2章 文史巨匠：司马迁与李白', duration: '10 分钟' },
-      { id: 'fig-c3', title: '第3章 科学脊梁：钱学森与袁隆平', duration: '12 分钟' },
+      { id: 'fig-c1', title: '第1章 先哲：孔子与老子', duration: '9 分钟', videoUrl: videoFor(0), intro: '儒家与道家的源头，看孔子与老子两位先哲如何用智慧照亮中国两千多年的思想之路。' },
+      { id: 'fig-c2', title: '第2章 文史巨匠：司马迁与李白', duration: '10 分钟', videoUrl: videoFor(1), intro: '一个忍辱写《史记》，一个仗剑赋诗篇，感受司马迁与李白在历史与文学上的不朽。' },
+      { id: 'fig-c3', title: '第3章 科学脊梁：钱学森与袁隆平', duration: '12 分钟', videoUrl: videoFor(0), intro: '一个让中国挺起航天脊梁，一个让世界远离饥饿，看两位科学家如何用一生报效祖国。' },
     ],
-    video: {
-      url: VIDEO_URLS[0],
-      title: '人物篇 · 配套讲解视频',
-      durationHint: '约 11 分钟',
-    },
     baseProgress: 55,
     quiz: [
       {
@@ -311,16 +290,11 @@ export const books = [
       '春节、端午、剪纸、皮影……本书带孩子们走进中国人的日常生活，了解传统节日与民间手艺背后的故事。',
     cover: { from: '#975a16', to: '#ecc94b', emoji: '🏮' },
     chapters: [
-      { id: 'fol-c1', title: '第1章 春节：中国人的新年', duration: '8 分钟' },
-      { id: 'fol-c2', title: '第2章 端午与中秋：节日的味道', duration: '9 分钟' },
-      { id: 'fol-c3', title: '第3章 剪纸与皮影：指尖上的艺术', duration: '10 分钟' },
-      { id: 'fol-c4', title: '第4章 二十四节气：时间的智慧', duration: '9 分钟' },
+      { id: 'fol-c1', title: '第1章 春节：中国人的新年', duration: '8 分钟', videoUrl: videoFor(0), intro: '贴春联、守岁、拜年，走进中国人最隆重的传统节日，感受团圆喜庆的年味儿。' },
+      { id: 'fol-c2', title: '第2章 端午与中秋：节日的味道', duration: '9 分钟', videoUrl: videoFor(1), intro: '粽子飘香纪念屈原，月饼圆圆寄托相思，品味端午与中秋两大节日背后的文化与味道。' },
+      { id: 'fol-c3', title: '第3章 剪纸与皮影：指尖上的艺术', duration: '10 分钟', videoUrl: videoFor(0), intro: '一把剪刀一张红纸，一盏灯影一方白布，看剪纸与皮影如何在指尖演绎千年故事。' },
+      { id: 'fol-c4', title: '第4章 二十四节气：时间的智慧', duration: '9 分钟', videoUrl: videoFor(1), intro: '立春、夏至、秋分、冬至，看古人如何观察自然总结出二十四节气，指导农耕与生活。' },
     ],
-    video: {
-      url: VIDEO_URLS[1],
-      title: '民俗篇 · 配套讲解视频',
-      durationHint: '约 12 分钟',
-    },
     baseProgress: 10,
     quiz: [
       {
